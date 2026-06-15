@@ -10,7 +10,7 @@ TOP_K = 5
 EMBED_FILE = "embeddings.json"
 HISTORY_FILE = "chat_history.json"
 MODEL_EMBED = "nomic-embed-text"
-MODEL_LLM = "llama3"
+MODEL_LLM = "llama3.2:1b"
 
 # ---------------- UI CONFIG ----------------
 st.set_page_config(page_title="AI Chatbot Pro", page_icon="🤖", layout="wide")
@@ -213,30 +213,49 @@ if user_input:
             st.markdown(answer)
         else:
             prompt = f"""
-            You are an expert technical teacher. 
-            Answer the question using ONLY the provided context.
-            If the answer is not in the context, say: "I don't have enough information."
-            
-            Context:
+            You are an expert technical teacher and AI assistant.
+
+            Task: Answer the user's question clearly and accurately.
+
+            If the user asks for MCQs (Multiple Choice Questions):
+            - You MUST generate exactly the number of questions they ask for (e.g., if they ask for 25, generate 25).
+            - DO NOT just summarize the context. You MUST generate real MCQs.
+            - You CAN and SHOULD use your own internal knowledge to generate these questions (for SQL, Java, React, etc.).
+            - ALWAYS provide new, unique questions.
+
+            **Formatting Instructions for MCQs:**
+            **Q[Number]: [Question Text]**
+            A) [Option 1]
+            B) [Option 2]
+            C) [Option 3]
+            D) [Option 4]
+            **Answer:** [Correct Option]
+
+            Context from Knowledge Base (Use this if helpful, but DO NOT restrict yourself to it if generating MCQs):
             {context}
-            
-            Question:
+
+            User's Prompt:
             {user_input}
-            
+
             Answer:
             """
             
-            placeholder = st.empty()
-            full_response = ""
-            
             try:
-                # Streaming response manually for better control
-                for chunk in ollama.chat(model=MODEL_LLM, messages=[{"role": "user", "content": prompt}], stream=True):
-                    content = chunk["message"]["content"]
-                    full_response += content
-                    placeholder.markdown(full_response + "▌")
+                def stream_generator():
+                    # keep_alive keeps the model in memory to prevent cold starts
+                    # Increased temperature for more variety, increased num_predict for longer outputs (like 25 MCQs)
+                    stream = ollama.chat(
+                        model=MODEL_LLM, 
+                        messages=[{"role": "user", "content": prompt}], 
+                        stream=True,
+                        keep_alive="1h",
+                        options={"num_predict": 3000, "temperature": 0.7, "num_ctx": 4096}
+                    )
+                    for chunk in stream:
+                        yield chunk["message"]["content"]
                 
-                placeholder.markdown(full_response)
+                # st.write_stream is significantly faster for UI rendering than placeholder.markdown
+                full_response = st.write_stream(stream_generator())
                 answer = full_response
             except Exception as e:
                 st.error(f"Generation Error: {e}")

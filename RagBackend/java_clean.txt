@@ -1,0 +1,41 @@
+Java is a high-level, class-based, object-oriented programming language that is designed to have as few implementation dependencies as possible. It is a general-purpose programming language intended to let programmers write once, run anywhere (WORA), meaning that compiled Java code can run on all platforms that support Java without the need for recompilation. Java applications are typically compiled to bytecode that can run on any Java virtual machine (JVM) regardless of the underlying computer architecture.
+
+Java was originally developed by James Gosling at Sun Microsystems and released in May 1995 as a core component of Sun Microsystems' Java platform. The original and reference implementation Java compilers, virtual machines, and class libraries were originally released by Sun under proprietary licenses. 
+
+Java Fundamentals:
+Variables: Java has primitive data types like int, float, double, boolean, char, byte, short, and long.
+Control Flow: Java uses if-else statements, switch statements, for loops, while loops, and do-while loops.
+Object-Oriented Programming (OOP) Concepts in Java:
+1. Encapsulation: Wrapping data (variables) and code acting on the data (methods) together as a single unit.
+2. Inheritance: The mechanism in Java by which one class is allowed to inherit the features (fields and methods) of another class.
+3. Polymorphism: The ability of an object to take on many forms. The most common use of polymorphism in OOP occurs when a parent class reference is used to refer to a child class object.
+4. Abstraction: A process of hiding the implementation details and showing only functionality to the user.
+
+Multiple Choice Questions for Java:
+Question 1: Which of these is not a primitive data type in Java?
+A) int
+B) float
+C) String
+D) boolean
+Answer: C) String is a class, not a primitive data type.
+
+Question 2: Which keyword is used for inheritance in Java?
+A) implements
+B) extends
+C) inherits
+D) super
+Answer: B) extends
+
+Question 3: What is the size of an int variable in Java?
+A) 8 bits
+B) 16 bits
+C) 32 bits
+D) 64 bits
+Answer: C) 32 bits
+
+Java Operators:
+Arithmetic operators: +, -, *, /, %
+Relational operators: ==, !=, >, <, >=, <=
+Logical operators: &&, ||, !
+
+Exceptions in Java are events that disrupt the normal flow of the program. They are objects that wrap an error event that occurred within a method and contain: Information about the error including its type. The state of the program when the error occurred. Optionally, other custom information.

@@ -16,7 +16,7 @@ from nltk.tokenize import word_tokenize
 # CONFIG
 # ─────────────────────────────────────────────
 MODEL_EMBED = "nomic-embed-text"
-MODEL_LLM   = "llama3"
+MODEL_LLM   = "llama3.2:1b"
 TOP_K       = 5
 EMBED_FILE  = "embeddings.json"
 

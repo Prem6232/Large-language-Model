@@ -158,5 +158,112 @@
                 "content": "Here are two MCQs on Java Operators based on the provided context:\n\n**MCQ 1**\nWhat happens when an attempt is made to pop the second operand for \"*\" from the stack in the expression \"2 3 + *\"?\na) The program will wait for user input\nb) The algorithm will detect that there are not enough operands for the \"*\" operation\nc) The program will print an error message\nd) The program will skip to the next expression\n\n**Answer**: b) The algorithm will detect that there are not enough operands for the \"*\" operation"
             }
         ]
+    },
+    "20260615_225705": {
+        "title": "give me 3 mcq on java ",
+        "messages": [
+            {
+                "role": "user",
+                "content": "give me 3 mcq on java "
+            },
+            {
+                "role": "assistant",
+                "content": "I'm sorry, I couldn't find any relevant information in my knowledge base to answer that."
+            }
+        ]
+    },
+    "20260615_230003": {
+        "title": "give me 3 mcq on java ",
+        "messages": [
+            {
+                "role": "user",
+                "content": "give me 3 mcq on java "
+            },
+            {
+                "role": "assistant",
+                "content": "I'm sorry, I couldn't find any relevant information in my knowledge base to answer that."
+            }
+        ]
+    },
+    "20260615_230054": {
+        "title": "give me 3 mcq on java ",
+        "messages": [
+            {
+                "role": "user",
+                "content": "give me 3 mcq on java "
+            },
+            {
+                "role": "assistant",
+                "content": "Here are three multiple-choice questions on Java:\n\nQuestion 1: Which of the following is NOT a primitive data type in Java?\nA) int\nB) float\nC) long\nD) class\n\nAnswer: D) class (it's not a primitive data type)\n\nQuestion 2: What is the keyword used for inheritance in Java?\nA) implements\nB) extends\nC) inherits\nD) super\n\nAnswer: B) extends"
+            }
+        ]
+    },
+    "20260615_230430": {
+        "title": "give me 3 mcq on java ",
+        "messages": [
+            {
+                "role": "user",
+                "content": "give me 3 mcq on java "
+            },
+            {
+                "role": "assistant",
+                "content": "Here are three MCQs on Java based on the provided context:\n\n**MCQ 1**\nWhich of the following is NOT a primitive data type in Java?\nA) int\nB) float\nC) String\nD) boolean\n\nAnswer: C) String (according to the context, \"String\" is not a primitive data type)\n\n**MCQ 2**\nWhat is the size of an int variable in Java?\nA) 8 bits\nB) 16 bits\nC) 32 bits\nD) 64 bits\n\nAnswer: C) 32 bits (according to the context, \"Java Fundamentals\" mentions that Java has primitive data types like int, float, double, boolean, char, byte, short, and long)\n\n**MCQ 3**\nWhich keyword is used for inheritance in Java?\nA) implements\nB) extends\nC) inherits\nD) super\n\nAnswer: B) extends (according to the context, \"Object-Oriented Programming (OOP) Concepts in Java\" mentions that inheritance is achieved using the \"extends\" keyword)"
+            }
+        ]
+    },
+    "20260615_232254": {
+        "title": "give me 3 mcq on java",
+        "messages": [
+            {
+                "role": "user",
+                "content": "give me 3 mcq on java"
+            },
+            {
+                "role": "assistant",
+                "content": "I don't have enough information to answer the question about which keyword is used for inheritance in Java. \n\nHowever, I can provide answers to the remaining questions:\n\n1. The correct answer is B) extends.\n\n2. The size of an int variable in Java is 32 bits.\n\n3. The correct answer is C) 32 bits.\n\n4. Java was originally developed by James Gosling at Sun Microsystems and released in May 1995 as a core component of Sun Microsystems' Java platform.\n\n5. Java Fundamentals: Variables are primitive data types like int, float, double, boolean, char, byte, short, and long.\n\n6. Control Flow: Java uses if-else statements, switch statements, for loops, while loops, and do-while loops.\n\n7. Object-Oriented Programming (OOP) Concepts in Java:\n \n8. Encapsulation is a key OOP concept in Java, where data (variables) and code acting on the data (methods) are wrapped together as a single unit.\n\n9. Polymorphism is another important OOP concept in Java, which allows an object to take on many forms by using a parent class reference to refer to a child class object.\n\n10. Abstraction is also a key OOP concept in Java, where the implementation details of an object are hidden and only its functionality is shown to the user."
+            },
+            {
+                "role": "user",
+                "content": "give me 3 mcq on java"
+            },
+            {
+                "role": "assistant",
+                "content": "**Java Basics**\n===============\n\n### Inheritance in Java\n\n*   The keyword used for inheritance in Java is `extends`.\n*   This means that the child class inherits all the fields and methods of the parent class.\n\nExample:\n```java\npublic class Parent {\n    public void method() {\n        System.out.println(\"Parent method\");\n    }\n}\n\npublic class Child extends Parent {\n    @Override\n    public void method() {\n        System.out.println(\"Child method\");\n    }\n\n    public static void main(String[] args) {\n        Child child = new Child();\n        child.method(); // Output: Child method\n    }\n}\n```\n\n### Size of an Int Variable in Java\n\n*   The size of an `int` variable in Java is 32 bits.\n*   This means that the maximum value that can be stored in an `int` variable is 2^31 - 1.\n\nExample:\n```java\npublic class Main {\n    public static void main(String[] args) {\n        int x = 10;\n        System.out.println(x); // Output: 4294967295\n    }\n}\n```\n\n### Exceptions in Java\n\n*   Exceptions in Java are events that disrupt the normal flow of the program.\n*   They can be either checked or unchecked exceptions.\n\nExample:\n```java\npublic class Main {\n    public static void main(String[] args) {\n        try {\n            int x = 10 / 0;\n        } catch (ArithmeticException e)"
+            }
+        ]
+    },
+    "20260615_232825": {
+        "title": "give me 3 mcq on java",
+        "messages": [
+            {
+                "role": "user",
+                "content": "give me 3 mcq on java"
+            },
+            {
+                "role": "assistant",
+                "content": "**Java Fundamentals and Best Practices**\n=====================================\n\n### Java Basics\n\n*   Variables in Java are essentially containers that hold values.\n*   There are several primitive data types available in Java, including int, float, double, boolean, char, byte, short, and long.\n\n#### Control Flow Statements\n---------------------------\n\n| Statement | Description |\n| --- | --- |\n| if-else statement | Used to execute different blocks of code based on conditions. |\n| switch statement | Used to execute a block of code based on the value of an expression. |\n| for loops | Used to iterate over sequences (like arrays or collections). |\n| while loops | Used to repeat a block of code as long as a condition is true. |\n| do-while loop | Used to repeat a block of code after a certain condition has been met. |\n\n### Object-Oriented Programming\n-------------------------------\n\n*   Encapsulation: Wrapping data (variables) and code acting on the data (methods) together as a single unit.\n*   Inheritance: The mechanism in Java by which one class is allowed to inherit the features (fields and methods) of another class.\n\n#### Polymorphism\n----------------\n\n*   The ability of an object to take on many forms. The most common use of polymorphism in OOP occurs when a parent class reference is used to refer to a child class object.\n*   Objects can be treated as if they are of different classes, which makes the code more flexible and reusable.\n\n### Exceptions\n-------------\n\nExceptions are events that disrupt the normal flow of the program. They are objects that are created by the runtime environment in order to handle errors or unexpected situations during execution.\n\n#### Java Fundamentals\n-------------------\n\n*   Variables: Java has primitive data types like int, float, double, boolean, char, byte, short, and long.\n*   Control Flow Statements: If-else statements, switch statements, for loops, while loops, and do-while loops.\n*   Object-Oriented Programming Concepts:\n    *   Encapsulation\n    *   Inheritance\n    *   Polymorphism\n    *   Abstraction"
+            }
+        ]
+    },
+    "20260615_233151": {
+        "title": "give me 5 mcq on java",
+        "messages": [
+            {
+                "role": "user",
+                "content": "give me 5 mcq on java"
+            },
+            {
+                "role": "assistant",
+                "content": "I'll generate the MCQs for you.\n\n\n**Question 1:** What is the difference between a local variable and an instance variable in Java?\nA) A local variable is declared outside the class, while an instance variable is declared inside the class.\nB) A local variable is used within a method, while an instance variable is not.\nC) An instance variable can be accessed from multiple methods, while a local variable cannot be accessed by other methods.\nD) A local variable has 32 bits of memory allocation, while an instance variable has 64 bits.\n\n**Answer:** C) An instance variable can be accessed from multiple methods, while a local variable cannot be accessed by other methods.\n\n\n**Question 2:** Which control structure is used to check if a condition is true in Java?\nA) If-else statement\nB) Switch statement\nC) For loop\nD) While loop\n\n**Answer:** A) If-else statement\n\n\n**Question 3:** What is the purpose of the try-catch block in Java?\nA) To handle exceptions and return control to the program.\nB) To declare a variable with a specific data type.\nC) To create an array.\nD) To define a function.\n\n**Answer:** A) To handle exceptions and return control to the program.\n\n\n**Question 4:** Which of the following is a boolean value in Java?\nA) int\nB) String\nC) char\nD) all of the above\n\n**Answer:** D) all of the above (int, String, and char are primitive data types in Java)\n\n\n**Question 5:** What is the difference between a static variable and an instance variable in Java?\nA) A static variable can be accessed by other methods, while an instance variable cannot.\nB) An instance variable has 16 bits of memory allocation, while a static variable has 8 bits.\nC) A static variable is used within a class, while an instance variable is not.\nD) All of the above\n\n\n**Answer:** B) An instance variable has 16 bits of memory allocation, while a static variable has 8 bits."
+            },
+            {
+                "role": "user",
+                "content": "give me 5 mcq on sql"
+            },
+            {
+                "role": "assistant",
+                "content": "Here are five multiple-choice questions (MCQs) on SQL:\n\nQuestion 1: Which SQL statement is used to extract data from a database?\nA) GET\nB) OPEN\nC) EXTRACT\nD) SELECT\n\nAnswer: D) SELECT\n\nQuestion 2: Which SQL statement is used to update data in a database?\nA) SAVE\nB) MODIFY\nC) UPDATE\nD) SAVE AS\n\nAnswer: C) UPDATE\n\nQuestion 3: What does the DROP command do?\nA) It deletes the data in the table but keeps the structure.\nB) It deletes the table structure completely along with\nC) It creates a new table with the same name as the original table.\nD) It inserts a new row into the table.\n\nAnswer: B) It deletes the table structure completely along with\n\nQuestion 4: Which SQL command is used to retrieve all rows from one or more tables?\nA) UNION\nB) JOIN\nC) GROUP BY\nD) ORDER BY\n\nAnswer: A) UNION\n\nQuestion 5: What is the purpose of a FOREIGN KEY constraint in an SQL database?\nA) To create a unique constraint on a column.\nB) To ensure that all rows in one table are linked to exactly one row in another table.\nC) To specify the order of data retrieval for subqueries.\nD) To optimize database performance.\n\nAnswer: B) To ensure that all rows in one table are linked to exactly one row in another table"
+            }
+        ]
     }
 }
