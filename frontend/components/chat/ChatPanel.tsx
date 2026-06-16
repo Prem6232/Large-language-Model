@@ -15,6 +15,8 @@ import {
   onChatUpdate,
   type ChatMessage as StoredMessage,
 } from "@/lib/chatHistoryStore"
+import ReactMarkdown from "react-markdown"
+import remarkGfm from "remark-gfm"
 
 type Message = {
   role: "user" | "assistant"
@@ -164,6 +166,13 @@ export default function ChatPanel({ className, sessionId: externalSessionId, onS
       { role: "assistant", content: "", isStreaming: true, timestamp: new Date() },
     ])
 
+    // Save placeholder to localStorage so updates target the correct message
+    saveMessage(sessId, {
+      role: "assistant",
+      content: "",
+      timestamp: new Date().toISOString(),
+    })
+
     // Create abort controller for this request
     const abortController = new AbortController()
     abortControllerRef.current = abortController
@@ -253,13 +262,8 @@ export default function ChatPanel({ className, sessionId: externalSessionId, onS
                 return updated
               })
 
-              // Save final assistant message to localStorage
-              saveMessage(sessId!, {
-                role: "assistant",
-                content: accumulated,
-                sources,
-                timestamp: new Date().toISOString(),
-              })
+              // Save final assistant message to localStorage via update
+              updateLastAssistantMessage(sessId!, accumulated, sources)
             }
 
             if (data.error) {
@@ -501,6 +505,12 @@ export default function ChatPanel({ className, sessionId: externalSessionId, onS
                 >
                   {msg.content === "" && msg.isStreaming ? (
                     <TypingDots />
+                  ) : msg.role === "assistant" ? (
+                    <div className="markdown-chat">
+                      <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                        {msg.content}
+                      </ReactMarkdown>
+                    </div>
                   ) : (
                     msg.content
                   )}

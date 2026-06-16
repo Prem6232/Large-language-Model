@@ -8,7 +8,7 @@ import {
   Brain, BookMarked, ChevronLeft, ChevronRight,
   User, Settings, Sparkles, MessageCircle, Plus, Trash2,
 } from "lucide-react"
-import { ThemeToggle } from "@/components/theme-toggle"
+
 import {
   getAllSessions, onChatUpdate, deleteSession,
   setActiveSessionId, type ChatSession,
@@ -161,10 +161,7 @@ export function SidebarNav({ onSelectChat, onNewChat }: SidebarNavProps) {
       <div className="px-2 pb-4 space-y-0.5">
         <div className="mx-1 mb-3 h-px" style={{ background: "var(--border-subtle)" }} />
 
-        {/* Theme Toggle */}
-        <div className="px-1 mb-2">
-          <ThemeToggle collapsed={collapsed} />
-        </div>
+
 
         {bottomItems.map((item) => {
           const Icon = item.icon

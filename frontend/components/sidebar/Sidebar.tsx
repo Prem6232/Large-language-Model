@@ -18,7 +18,7 @@ import {
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { ThemeToggle } from "@/components/theme-toggle"
+
 
 interface SidebarProps {
   isCollapsed?: boolean
@@ -87,10 +87,7 @@ export default function Sidebar({ isCollapsed = false, onToggleCollapse }: Sideb
 
       {/* Footer */}
       <div className="p-4 border-t space-y-3">
-        {/* Theme Toggle */}
-        <div className="flex justify-center">
-          <ThemeToggle />
-        </div>
+
         
         {/* User Profile */}
         <div className={cn(

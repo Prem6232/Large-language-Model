@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { Brain, MessageCircle, TrendingUp, Users, Award, Zap, ArrowRight, Cpu } from "lucide-react"
 import { useState, useEffect } from "react"
-import { ThemeToggle } from "@/components/theme-toggle"
+
 
 const features = [
   { icon: Brain, title: "AI-Powered Learning", desc: "Get personalized learning experiences with our advanced AI tutor that adapts to your style." },
@@ -35,7 +35,7 @@ export default function RootPage() {
             <span className="glow-text" style={{ fontSize: "20px", fontWeight: 800 }}>AI Study Platform</span>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-            <ThemeToggle collapsed={true} />
+
             <Link href="/auth/login" style={{ padding: "8px 16px", color: "var(--text-muted)", fontSize: "14px", fontWeight: 600, textDecoration: "none" }}>Sign In</Link>
             <Link href="/auth/signup" style={{ padding: "10px 20px", borderRadius: "10px", background: "var(--grad-primary)", color: "#fff", fontSize: "14px", fontWeight: 700, textDecoration: "none", boxShadow: "0 4px 15px rgba(124, 58, 237, 0.3)" }}>Get Started</Link>
           </div>
@@ -56,7 +56,7 @@ export default function RootPage() {
           Experience personalized learning with a locally-hosted AI tutor that actually knows your study material. Instant answers, perfect recall.
         </p>
         <div style={{ display: "flex", justifyContent: "center", gap: "20px", flexWrap: "wrap" }}>
-          <Link href="/dashboard" style={{ display: "flex", alignItems: "center", gap: "8px", padding: "16px 36px", borderRadius: "14px", background: "var(--grad-primary)", color: "#fff", fontSize: "16px", fontWeight: 700, textDecoration: "none", boxShadow: "0 10px 30px rgba(124, 58, 237, 0.4)" }}>
+          <Link href="/user" style={{ display: "flex", alignItems: "center", gap: "8px", padding: "16px 36px", borderRadius: "14px", background: "var(--grad-primary)", color: "#fff", fontSize: "16px", fontWeight: 700, textDecoration: "none", boxShadow: "0 10px 30px rgba(124, 58, 237, 0.4)" }}>
             Launch App <ArrowRight size={20} />
           </Link>
           <Link href="/auth/login" style={{ display: "flex", alignItems: "center", gap: "8px", padding: "16px 36px", borderRadius: "14px", border: "1px solid var(--border-subtle)", color: "var(--text-primary)", fontSize: "16px", fontWeight: 600, textDecoration: "none", background: "var(--hover-overlay)" }}>

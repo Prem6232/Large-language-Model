@@ -287,3 +287,45 @@ input::placeholder, textarea::placeholder {
   transform: translateY(-5px);
   border-color: var(--border-glow) !important;
 }
+
+/* Removed Light Mode Explicit Tailwind Overrides to prevent breaking buttons and inverted text */
+
+/* Markdown Chat Formatting */
+.markdown-chat p {
+  margin-bottom: 0.5rem;
+}
+.markdown-chat p:last-child {
+  margin-bottom: 0;
+}
+.markdown-chat ul, .markdown-chat ol {
+  margin-left: 1.25rem;
+  margin-bottom: 0.5rem;
+  list-style-type: disc;
+}
+.markdown-chat ol {
+  list-style-type: decimal;
+}
+.markdown-chat li {
+  margin-bottom: 0.25rem;
+}
+.markdown-chat code {
+  background: rgba(139, 92, 246, 0.12);
+  padding: 0.125rem 0.25rem;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 0.85em;
+  color: var(--violet-400);
+}
+.markdown-chat pre {
+  background: rgba(0, 0, 0, 0.25);
+  padding: 0.75rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 0.5rem 0;
+}
+.markdown-chat pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
+

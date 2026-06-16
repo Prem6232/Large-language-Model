@@ -22,7 +22,13 @@ export default function SignUpPage() {
   const validate = () => {
     const e: Record<string,string> = {}
     if (!form.name.trim())              e.name = "Name is required"
-    if (!/\S+@\S+\.\S+/.test(form.email)) e.email = "Invalid email"
+    
+    // Strict email validation regex
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    if (!emailRegex.test(form.email)) {
+      e.email = "Please enter a valid email address (e.g. name@domain.com)"
+    }
+    
     if (form.password.length < 8)       e.password = "Min 8 characters"
     if (form.password !== form.confirm) e.confirm = "Passwords don't match"
     if (!form.level)                    e.level = "Select study level"
@@ -37,7 +43,8 @@ export default function SignUpPage() {
     setLoading(true)
     setTimeout(() => {
       localStorage.setItem("user", JSON.stringify({ name: form.name, email: form.email, level: form.level }))
-      window.location.href = "/auth/login"
+      localStorage.setItem("isLoggedIn", "true")
+      window.location.href = "/user"
     }, 1400)
   }
 

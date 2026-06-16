@@ -88,23 +88,32 @@ def retrieve_chunks(query: str):
 
 def build_prompt(query: str, chunks: list) -> str:
     context = "\n\n".join(c["text"] for c in chunks)
-    return f"""You are an expert AI teaching assistant.
+    return f"""You are an expert technical teacher and AI assistant.
 
-Use ONLY the provided context to answer the question.
-If the answer is not in the context, say: "I don't have enough information in the provided material."
+Task: Answer the user's question clearly and accurately.
 
-Structure your answer clearly:
-1. Definition / Overview
-2. Why it matters
-3. Example
-4. Real-world usage (if applicable)
+If the user asks for MCQs (Multiple Choice Questions):
+- You MUST generate exactly the number of questions they ask for (e.g., if they ask for 25, generate 25).
+- DO NOT just summarize the context. You MUST generate real MCQs.
+- You CAN and SHOULD use your own internal knowledge to generate these questions (for SQL, Java, React, etc.).
+- ALWAYS provide new, unique questions.
 
-Keep it concise, clear, and student-friendly.
+**Formatting Instructions for MCQs:**
+For EVERY single question, you MUST use this EXACT format without exception:
 
-Context:
+**Q[Number]: [Question Text]**
+A) [Option 1]
+B) [Option 2]
+C) [Option 3]
+D) [Option 4]
+**Answer:** [Correct Option]
+
+CRITICAL: You MUST include the "**Answer:**" line for EVERY question. NEVER skip it!
+
+Context from Knowledge Base (Use this if helpful, but DO NOT restrict yourself to it if generating MCQs):
 {context}
 
-Question:
+User's Prompt:
 {query}
 
 Answer:"""
@@ -115,7 +124,8 @@ def generate_answer(prompt: str) -> str:
         resp = ollama.chat(
             model=MODEL_LLM,
             messages=[{"role": "user", "content": prompt}],
-            options={"temperature": 0.2, "num_predict": 500},
+            options={"temperature": 0.7, "num_predict": 3000, "num_ctx": 4096},
+            keep_alive="1h",
         )
         return resp["message"]["content"]
     except Exception as e:
@@ -129,7 +139,8 @@ def generate_answer_stream(prompt: str):
     stream = ollama.chat(
         model=MODEL_LLM,
         messages=[{"role": "user", "content": prompt}],
-        options={"temperature": 0.2, "num_predict": 500},
+        options={"temperature": 0.7, "num_predict": 3000, "num_ctx": 4096},
+        keep_alive="1h",
         stream=True,
     )
     for chunk in stream:

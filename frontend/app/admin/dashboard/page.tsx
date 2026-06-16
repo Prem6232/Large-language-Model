@@ -6,7 +6,7 @@ import {
   Shield, Menu, X, LogOut, Bell, Search, RefreshCw, Download,
   AlertTriangle, User, TrendingUp,
 } from "lucide-react"
-import { ThemeToggle } from "@/components/theme-toggle"
+
 
 type Metrics = {
   total_requests: number; total_tokens: number; total_errors: number
@@ -274,7 +274,7 @@ export default function AdminDashboard() {
         </nav>
 
         <div style={{ padding: "12px 8px", borderTop: "1px solid var(--border-subtle)" }}>
-          {sidebarOpen && <div style={{ marginBottom: "8px" }}><ThemeToggle /></div>}
+
           <button onClick={logout} style={{ display: "flex", alignItems: "center", gap: "10px", padding: "9px 10px", borderRadius: "10px", background: "rgba(239,68,68,0.06)", border: "1px solid rgba(239,68,68,0.15)", color: "#f87171", fontSize: "13px", fontWeight: 500, cursor: "pointer", width: "100%", justifyContent: sidebarOpen ? "flex-start" : "center", whiteSpace: "nowrap", overflow: "hidden" }}>
             <LogOut size={16} style={{ flexShrink: 0 }} />
             {sidebarOpen && "Logout"}

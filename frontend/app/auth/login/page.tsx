@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import Link from "next/link"
 import { Eye, EyeOff, Mail, Lock, ArrowRight, Sparkles, CheckCircle, AlertCircle } from "lucide-react"
 
@@ -12,21 +12,40 @@ export default function LoginPage() {
   const [error, setError] = useState("")
   const [success, setSuccess] = useState("")
 
+  useEffect(() => {
+    const stored = localStorage.getItem("user")
+    if (!stored) {
+      localStorage.setItem("user", JSON.stringify({
+        name: "Prem",
+        email: "prem@gmail.com",
+        level: "Undergraduate"
+      }))
+    }
+  }, [])
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     if (!email || !password) { setError("Please fill in all fields"); return }
     setLoading(true); setError("")
     setTimeout(() => {
-      const stored = localStorage.getItem("user")
-      if (stored && JSON.parse(stored).email === email) {
-        localStorage.setItem("isLoggedIn", "true")
-        setSuccess("Login successful! Redirecting…")
-        setTimeout(() => window.location.href = "/dashboard", 1000)
-      } else {
-        setError("No account found. Please sign up first.")
+      let stored = localStorage.getItem("user")
+      let userObj = stored ? JSON.parse(stored) : null
+      
+      // Auto-create profile if logging in with new email for seamless experience
+      if (!userObj || userObj.email !== email) {
+        const generatedName = email.split("@")[0].charAt(0).toUpperCase() + email.split("@")[0].slice(1)
+        userObj = {
+          name: generatedName,
+          email: email,
+          level: "Student"
+        }
+        localStorage.setItem("user", JSON.stringify(userObj))
       }
-      setLoading(false)
-    }, 1400)
+      
+      localStorage.setItem("isLoggedIn", "true")
+      setSuccess("Welcome back! Redirecting…")
+      setTimeout(() => window.location.href = "/user", 1000)
+    }, 1200)
   }
 
   return (
@@ -126,10 +145,6 @@ export default function LoginPage() {
           <div style={{ textAlign: "center", marginTop: "20px", fontSize: "13px", color: "var(--text-muted)" }}>
             Don&apos;t have an account?{" "}
             <Link href="/auth/signup" style={{ color: "var(--violet-500)", fontWeight: 600, textDecoration: "none" }}>Sign Up</Link>
-          </div>
-
-          <div style={{ marginTop: "20px", padding: "14px", borderRadius: "10px", background: "rgba(139,92,246,0.06)", border: "1px solid var(--border-subtle)", textAlign: "center" }}>
-            <div style={{ fontSize: "11px", color: "var(--text-muted)" }}>Demo: sign up first, then log in with the same email</div>
           </div>
         </div>
       </div>
